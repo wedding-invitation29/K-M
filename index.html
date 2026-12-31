@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kajol & Mridul — Royal Wedding Invitation</title>
+  <title>Kajol & Mridul — Wedding Invitation</title>
 
   <!-- =========================================================================
        EDITABLE DETAILS SECTION (START OF CODE)
@@ -13,7 +13,7 @@
   ========================================================================== -->
   <script>
     const WEDDING_CONFIG = {
-      pageTitle: "Kajol & Mridul — Royal Wedding Invitation",
+      pageTitle: "Kajol & Mridul — Wedding Invitation",
 
       // Local media files
       backgroundImageUrl: "background.png",
@@ -23,13 +23,13 @@
       // Auto-Scroll Settings (starts automatically after clicking the gate)
       autoScroll: {
         enabled: true,
-        speedPxPerSec: 42,
+        speedPxPerSec: 55,
         startDelayMs: 1800
       },
 
       gateCover: {
         blessing: "श्री गणेशाय नमः",
-        subtitle: "Royal Wedding Invitation",
+        subtitle: "Wedding Invitation",
         buttonText: "Click to Open Invite"
       },
 
@@ -637,14 +637,12 @@
     .family-signoff { font-family: "EB Garamond", Georgia, serif; font-size: 1.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
 
     /* =========================================================================
-       7. FLOATING MUSIC DISC & AUTO-SCROLL CONTROLS
+       7. FLOATING MUSIC DISC
     ========================================================================== */
     .floating-bar { position: fixed; bottom: 20px; right: 18px; z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
     .music-disc-btn { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--gold-light); background: linear-gradient(145deg, #871628, var(--wine)); color: #fff7f9; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 22px rgba(67, 7, 16, 0.35); }
     .music-disc-btn.spinning svg { animation: spinDisc 3.2s linear infinite; }
     @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
-
-    .autoscroll-pill { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--gold-light); background: rgba(100, 14, 27, 0.9); color: #fff7f9; font-family: "Libre Baskerville", serif; font-size: 0.68rem; letter-spacing: 0.08em; cursor: pointer; box-shadow: 0 6px 16px rgba(67, 7, 16, 0.28); }
 
     .petals-layer { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 4; }
     .petal { position: absolute; top: -24px; border-radius: 75% 25% 75% 25%; opacity: 0.55; animation: petalFall linear infinite; }
@@ -662,7 +660,7 @@
   <div id="petalsLayer" class="petals-layer" aria-hidden="true"></div>
 
   <!-- LUXURY LIGHT PINK ROYAL GATE -->
-  <div id="gateOverlay" class="gate-overlay" role="dialog" aria-modal="true" aria-label="Royal Wedding Invitation Gate">
+  <div id="gateOverlay" class="gate-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Gate">
     <div class="gate-door gate-left">
       <div class="door-panel">
         <svg class="door-svg" viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true">
@@ -813,7 +811,7 @@
     </footer>
   </main>
 
-  <!-- BACKGROUND MUSIC & AUTO-SCROLL CONTROLS -->
+  <!-- BACKGROUND MUSIC DISC -->
   <audio id="bgMusic" loop preload="auto"></audio>
   <div id="floatingBar" class="floating-bar hidden">
     <button id="musicToggle" class="music-disc-btn" type="button" aria-label="Toggle Background Music">
@@ -972,7 +970,6 @@
       let scrollRafId = null;
       let lastFrameTime = null;
       let scrollAccumulator = 0;
-      const autoScrollBtn = document.getElementById("autoScrollBtn");
 
       function stepAutoScroll(timestamp) {
         if (!isAutoScrolling) return;
@@ -1000,21 +997,13 @@
         isAutoScrolling = true;
         lastFrameTime = null;
         scrollAccumulator = 0;
-        autoScrollBtn.textContent = "❚❚ Auto-Scroll";
         scrollRafId = requestAnimationFrame(stepAutoScroll);
       }
 
       function stopAutoScroll() {
         isAutoScrolling = false;
         if (scrollRafId) cancelAnimationFrame(scrollRafId);
-        autoScrollBtn.textContent = "▶ Auto-Scroll";
       }
-
-      autoScrollBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        if (isAutoScrolling) stopAutoScroll();
-        else startAutoScroll();
-      });
 
       ["wheel", "touchstart", "keydown"].forEach(evt => {
         window.addEventListener(evt, () => {
@@ -1066,8 +1055,6 @@
 
           if (cfg.autoScroll && cfg.autoScroll.enabled) {
             setTimeout(startAutoScroll, cfg.autoScroll.startDelayMs || 1600);
-          } else {
-            autoScrollBtn.classList.add("hidden");
           }
         }, 1250);
       });

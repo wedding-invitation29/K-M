@@ -134,7 +134,10 @@
       padding: 0;
     }
 
-    html { scroll-behavior: auto; }
+    html {
+      scroll-behavior: auto;
+      -webkit-text-size-adjust: 100%;
+    }
 
     body {
       font-family: "Libre Baskerville", Georgia, serif;
@@ -148,6 +151,7 @@
     body.gate-locked {
       overflow: hidden;
       height: 100vh;
+      height: 100dvh;
     }
 
     .hidden { display: none !important; }
@@ -198,7 +202,7 @@
     }
 
     /* =========================================================================
-       1. LUXURY LIGHT PINK ROYAL PALACE GATE (CLICK TO OPEN)
+       1. LUXURY LIGHT PINK PALACE GATE (CLICK TO OPEN)
     ========================================================================== */
     .gate-overlay {
       position: fixed;
@@ -244,13 +248,13 @@
 
     .door-panel {
       position: absolute;
-      inset: 26px 18px;
+      inset: clamp(12px, 3vw, 26px) clamp(8px, 2.5vw, 18px);
       border: 1.5px solid rgba(171, 122, 69, 0.65);
       border-radius: 14px;
       box-shadow:
         inset 0 0 0 6px rgba(255, 244, 247, 0.55),
         inset 0 0 0 7.5px rgba(171, 122, 69, 0.4);
-      padding: 16px;
+      padding: clamp(8px, 2vw, 16px);
       pointer-events: none;
     }
 
@@ -263,7 +267,9 @@
       transform: translate(-50%, -50%);
       z-index: 20;
       width: min(370px, 88vw);
-      padding: 34px 26px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      padding: clamp(22px, 5vw, 34px) clamp(16px, 4.5vw, 26px);
       text-align: center;
       border-radius: 26px;
       transition: transform 0.55s ease, opacity 0.45s ease;
@@ -276,51 +282,54 @@
     }
 
     .ganesh-icon {
-      width: 54px;
-      height: 54px;
+      width: clamp(44px, 12vw, 54px);
+      height: clamp(44px, 12vw, 54px);
       margin: 0 auto 8px;
       display: block;
     }
 
-    .gate-blessing { color: var(--wine); font-size: 0.98rem; margin-bottom: 4px; }
+    .gate-blessing { color: var(--wine); font-size: clamp(0.86rem, 3.2vw, 0.98rem); margin-bottom: 4px; }
     .gate-subtitle {
-      font-size: 0.68rem;
-      letter-spacing: 0.28em;
+      font-size: clamp(0.6rem, 2.2vw, 0.68rem);
+      letter-spacing: clamp(0.14em, 0.5vw, 0.28em);
       text-transform: uppercase;
       color: var(--gold);
       margin-bottom: 10px;
     }
 
-    .gate-couple { color: var(--wine); line-height: 0.95; margin-bottom: 22px; }
+    .gate-couple { color: var(--wine); margin-bottom: 20px; }
     .gate-couple .name-line {
       display: block;
       font-family: "The Nautigal", cursive;
-      font-size: clamp(3rem, 11vw, 4.1rem);
+      font-size: clamp(2.8rem, 11vw, 4.1rem);
       font-weight: 700;
+      line-height: 1.25;
     }
     .gate-couple .amp-line {
       display: block;
       font-family: "Alex Brush", cursive;
-      font-size: clamp(1.7rem, 5.5vw, 2.2rem);
+      font-size: clamp(1.6rem, 5.5vw, 2.2rem);
       color: var(--gold);
-      margin: 2px 0;
+      line-height: 1.15;
+      margin: 4px 0 6px;
     }
 
     .open-gate-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      padding: 13px 30px;
+      gap: 8px;
+      padding: clamp(10px, 2.8vw, 13px) clamp(20px, 6vw, 30px);
       border-radius: 999px;
       border: 1.5px solid var(--gold-light);
       background: linear-gradient(135deg, #7c1323 0%, var(--wine) 55%, var(--wine-deep) 100%);
       color: #fff7f9;
       font-family: "Libre Baskerville", serif;
-      font-size: 0.8rem;
-      letter-spacing: 0.14em;
+      font-size: clamp(0.7rem, 2.5vw, 0.8rem);
+      letter-spacing: clamp(0.08em, 0.3vw, 0.14em);
       text-transform: uppercase;
       cursor: pointer;
+      white-space: nowrap;
       box-shadow: 0 10px 26px rgba(100, 14, 27, 0.35);
       animation: softPulse 2.3s infinite ease-in-out;
       transition: transform 0.2s ease;
@@ -359,7 +368,7 @@
       box-shadow: 0 0 70px rgba(67, 7, 16, 0.22);
       border-left: 1px solid var(--gold-border);
       border-right: 1px solid var(--gold-border);
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     .scroll-canvas::before {
@@ -381,8 +390,9 @@
     .section-block {
       position: relative;
       z-index: 2;
-      padding: 46px 26px;
+      padding: clamp(30px, 7vw, 46px) clamp(14px, 4.5vw, 26px);
       text-align: center;
+      overflow-wrap: break-word;
     }
 
     .reveal {
@@ -402,7 +412,7 @@
       justify-content: center;
       gap: 12px;
       width: min(260px, 72%);
-      margin: 26px auto;
+      margin: clamp(18px, 4vw, 26px) auto;
     }
 
     .gold-divider span {
@@ -423,41 +433,52 @@
     .hero-section {
       position: relative;
       z-index: 2;
-      padding: 36px 20px 28px;
+      padding: clamp(20px, 5vw, 36px) clamp(12px, 3.8vw, 20px) 28px;
       text-align: center;
     }
 
     .hero-arch-box {
-      padding: 44px 22px 36px;
-      border-radius: 240px 240px 22px 22px;
+      padding: clamp(34px, 9vw, 48px) clamp(14px, 4.5vw, 24px) clamp(26px, 6vw, 36px);
+      border-radius: clamp(140px, 42vw, 240px) clamp(140px, 42vw, 240px) 22px 22px;
     }
 
-    .invocation-heading { color: var(--wine); font-size: 1.15rem; font-weight: 600; margin-bottom: 4px; }
-    .invocation-shloka { color: var(--gold); font-size: 0.84rem; max-width: 380px; margin: 0 auto 18px; line-height: 1.6; }
+    .invocation-heading {
+      color: var(--wine);
+      font-size: clamp(0.98rem, 3.8vw, 1.15rem);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .invocation-shloka {
+      color: var(--gold);
+      font-size: clamp(0.74rem, 2.8vw, 0.84rem);
+      max-width: 380px;
+      margin: 0 auto 18px;
+      line-height: 1.6;
+      padding: 0 6px;
+    }
 
-    .hero-couple { color: var(--wine); line-height: 0.92; margin: 12px 0 18px; }
+    .hero-couple { color: var(--wine); margin: 10px 0 18px; }
     .hero-couple .name-line {
       display: block;
       font-family: "The Nautigal", cursive;
-      font-size: clamp(3.8rem, 15vw, 5.2rem);
+      font-size: clamp(3.3rem, 14vw, 5.2rem);
       font-weight: 700;
       line-height: 1.28;
     }
-    .hero-couple .amp-line,
-    .gate-couple .amp-line {
+    .hero-couple .amp-line {
       display: block;
       font-family: "Alex Brush", cursive;
+      font-size: clamp(1.9rem, 7vw, 2.7rem);
       color: var(--gold);
-      line-height: 1.2;
-      margin: 10px 0 12px;
+      line-height: 1.15;
+      margin: 6px 0 8px;
     }
-
 
     .host-banner {
       font-family: "EB Garamond", serif;
-      font-size: 0.98rem;
+      font-size: clamp(0.82rem, 3.2vw, 0.98rem);
       font-weight: 600;
-      letter-spacing: 0.18em;
+      letter-spacing: clamp(0.08em, 0.4vw, 0.18em);
       text-transform: uppercase;
       color: var(--wine);
       margin-bottom: 8px;
@@ -466,15 +487,15 @@
     .announcement-text {
       white-space: pre-line;
       font-family: "Libre Baskerville", serif;
-      font-size: 0.78rem;
-      letter-spacing: 0.12em;
+      font-size: clamp(0.66rem, 2.4vw, 0.78rem);
+      letter-spacing: clamp(0.06em, 0.3vw, 0.12em);
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .varmala-arch {
-      width: min(310px, 88%);
+      width: min(310px, 86%);
       margin: 0 auto 22px;
       border-radius: 180px 180px 18px 18px;
       overflow: hidden;
@@ -487,58 +508,73 @@
 
     .hero-date-tag {
       display: inline-block;
-      padding: 8px 24px;
+      padding: 8px clamp(14px, 4vw, 24px);
       border-top: 1px solid var(--gold);
       border-bottom: 1px solid var(--gold);
       color: var(--wine);
       font-family: "EB Garamond", serif;
-      font-size: 1.08rem;
+      font-size: clamp(0.9rem, 3.6vw, 1.08rem);
       font-weight: 600;
-      letter-spacing: 0.2em;
+      letter-spacing: clamp(0.1em, 0.4vw, 0.2em);
       margin-bottom: 22px;
     }
 
     .countdown {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: clamp(6px, 2vw, 10px);
       max-width: 340px;
       margin: 0 auto;
     }
 
     .count-box {
-      padding: 10px 4px;
+      padding: clamp(8px, 2vw, 10px) 2px;
       border: 1px solid rgba(255, 255, 255, 0.75);
       border-radius: 12px;
       background: rgba(255, 255, 255, 0.45);
       backdrop-filter: blur(8px);
     }
 
-    .count-num { display: block; font-family: "EB Garamond", serif; font-size: 1.6rem; font-weight: 700; color: var(--wine); line-height: 1.1; }
-    .count-label { font-size: 0.6rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .count-num {
+      display: block;
+      font-family: "EB Garamond", serif;
+      font-size: clamp(1.25rem, 5vw, 1.6rem);
+      font-weight: 700;
+      color: var(--wine);
+      line-height: 1.1;
+    }
+    .count-label {
+      font-size: clamp(0.52rem, 1.8vw, 0.6rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
 
     /* =========================================================================
        4. EDITORIAL EVENT CEREMONIES
     ========================================================================== */
     .section-heading {
       font-family: "Libre Baskerville", serif;
-      font-size: 1.3rem;
+      font-size: clamp(1.05rem, 4.2vw, 1.3rem);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.12em;
+      letter-spacing: clamp(0.06em, 0.3vw, 0.12em);
       color: var(--wine);
-      margin-bottom: 28px;
+      margin-bottom: clamp(20px, 5vw, 28px);
     }
 
-    .ceremony-stack { display: flex; flex-direction: column; gap: 40px; }
+    .ceremony-stack { display: flex; flex-direction: column; gap: clamp(28px, 6vw, 40px); }
 
-    .ceremony-card { border-radius: 22px; padding: 24px 20px 28px; }
+    .ceremony-card {
+      border-radius: 22px;
+      padding: clamp(18px, 4.5vw, 24px) clamp(14px, 4vw, 20px) clamp(22px, 5vw, 28px);
+    }
 
     .ceremony-gif-wrap {
       width: 100%;
-      max-width: 320px;
-      height: 240px;
-      margin: 0 auto 20px;
+      max-width: 340px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto 18px;
       border-radius: 16px;
       overflow: hidden;
       border: 1.5px solid rgba(171, 122, 69, 0.55);
@@ -547,51 +583,105 @@
 
     .ceremony-gif-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 
-    .ceremony-title { font-family: "EB Garamond", serif; font-size: 1.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--wine); margin-bottom: 4px; }
-    .ceremony-venue { font-size: 0.88rem; color: var(--gold); margin-bottom: 6px; }
-    .ceremony-time { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+    .ceremony-title {
+      font-family: "EB Garamond", serif;
+      font-size: clamp(1.25rem, 5vw, 1.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--wine);
+      margin-bottom: 4px;
+    }
+    .ceremony-venue { font-size: clamp(0.8rem, 3vw, 0.88rem); color: var(--gold); margin-bottom: 6px; }
+    .ceremony-time {
+      font-size: clamp(0.7rem, 2.5vw, 0.78rem);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
 
-    .editorial-date-row { display: inline-flex; align-items: center; justify-content: center; gap: 16px; color: var(--wine); margin-bottom: 4px; }
-    .ed-day { font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; min-width: 82px; text-align: right; }
-    .ed-bar { width: 1px; height: 26px; background-color: var(--gold); opacity: 0.65; }
-    .ed-num { font-family: "EB Garamond", serif; font-size: 2.3rem; font-weight: 600; line-height: 1; color: var(--wine); }
-    .ed-month { font-size: 0.76rem; letter-spacing: 0.12em; text-transform: uppercase; min-width: 82px; text-align: left; }
-    .ed-year { font-family: "EB Garamond", serif; font-size: 1.25rem; letter-spacing: 0.14em; color: var(--wine); }
+    .editorial-date-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(8px, 3vw, 16px);
+      color: var(--wine);
+      margin-bottom: 4px;
+      max-width: 100%;
+    }
+    .ed-day {
+      font-size: clamp(0.66rem, 2.4vw, 0.76rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      min-width: clamp(62px, 18vw, 82px);
+      text-align: right;
+    }
+    .ed-bar { width: 1px; height: 24px; background-color: var(--gold); opacity: 0.65; }
+    .ed-num {
+      font-family: "EB Garamond", serif;
+      font-size: clamp(1.85rem, 7vw, 2.3rem);
+      font-weight: 600;
+      line-height: 1;
+      color: var(--wine);
+    }
+    .ed-month {
+      font-size: clamp(0.66rem, 2.4vw, 0.76rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      min-width: clamp(62px, 18vw, 82px);
+      text-align: left;
+    }
+    .ed-year {
+      font-family: "EB Garamond", serif;
+      font-size: clamp(1.08rem, 3.8vw, 1.25rem);
+      letter-spacing: 0.12em;
+      color: var(--wine);
+    }
 
     /* =========================================================================
-       5. JANUARY 2027 ROYAL CALENDAR WIDGET
+       5. JANUARY 2027 CALENDAR WIDGET
     ========================================================================== */
     .calendar-frame {
       max-width: 340px;
+      width: 100%;
       margin: 0 auto 20px;
-      padding: 20px 16px;
+      padding: clamp(14px, 4vw, 20px) clamp(10px, 3vw, 16px);
       border-radius: 20px;
       color: var(--wine);
     }
 
-    .cal-month-title { font-family: "EB Garamond", serif; font-size: 1.25rem; font-weight: 700; letter-spacing: 0.08em; padding-bottom: 10px; border-bottom: 1px solid var(--gold-border); margin-bottom: 8px; }
+    .cal-month-title {
+      font-family: "EB Garamond", serif;
+      font-size: clamp(1.1rem, 4vw, 1.25rem);
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gold-border);
+      margin-bottom: 8px;
+    }
     .cal-weekdays, .cal-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px 2px; text-align: center; }
-    .cal-weekdays div { font-size: 0.68rem; font-weight: 700; color: var(--gold); padding-bottom: 8px; border-bottom: 1.5px solid var(--wine); margin-bottom: 6px; }
-    .cal-cell { height: 32px; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; position: relative; }
+    .cal-weekdays div { font-size: clamp(0.62rem, 2.2vw, 0.68rem); font-weight: 700; color: var(--gold); padding-bottom: 8px; border-bottom: 1.5px solid var(--wine); margin-bottom: 6px; }
+    .cal-cell { height: 32px; display: flex; align-items: center; justify-content: center; font-size: clamp(0.74rem, 2.6vw, 0.8rem); position: relative; }
     .cal-cell.pre-event span { width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--gold); display: grid; place-items: center; font-weight: 700; }
 
     .cal-heart { position: relative; width: 30px; height: 28px; display: flex; align-items: center; justify-content: center; }
     .cal-heart svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: var(--wine); }
-    .cal-heart span { position: relative; z-index: 2; color: #ffffff; font-size: 0.76rem; font-weight: 700; margin-top: -2px; }
+    .cal-heart span { position: relative; z-index: 2; color: #ffffff; font-size: 0.74rem; font-weight: 700; margin-top: -2px; }
 
     .editorial-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 11px 28px;
+      padding: 11px clamp(20px, 5vw, 28px);
       border-radius: 999px;
       background: var(--wine);
       color: #fff7f9;
       border: 1px solid var(--gold-light);
       font-family: "Libre Baskerville", serif;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
+      font-size: clamp(0.68rem, 2.4vw, 0.75rem);
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       text-decoration: none;
       box-shadow: 0 8px 20px rgba(100, 14, 27, 0.25);
@@ -601,26 +691,32 @@
     .editorial-btn:hover { transform: translateY(-2px); }
 
     /* =========================================================================
-       6. VENUE, WARM REGARDS & ENLARGED CLOSING FOOTER
+       6. VENUE, WARM REGARDS & CLOSING FOOTER
     ========================================================================== */
-    .venue-name { font-family: "EB Garamond", serif; font-size: 1.65rem; font-weight: 700; color: var(--wine); margin-bottom: 8px; }
-    .venue-address { font-size: 0.88rem; color: var(--gold); max-width: 380px; margin: 0 auto 20px; }
+    .venue-name {
+      font-family: "EB Garamond", serif;
+      font-size: clamp(1.3rem, 5.2vw, 1.65rem);
+      font-weight: 700;
+      color: var(--wine);
+      margin-bottom: 8px;
+    }
+    .venue-address { font-size: clamp(0.8rem, 3vw, 0.88rem); color: var(--gold); max-width: 380px; margin: 0 auto 20px; }
 
     .contact-panel {
       background: linear-gradient(155deg, var(--wine-deep), var(--wine));
       color: #fff7f9;
       border-radius: 24px;
-      padding: 40px 24px;
+      padding: clamp(28px, 7vw, 40px) clamp(16px, 5vw, 24px);
       border: 1.5px solid var(--gold);
       box-shadow: 0 18px 40px rgba(67, 7, 16, 0.28);
     }
 
     .contact-panel .section-heading { color: var(--gold-light); margin-bottom: 10px; }
-    .contact-msg { font-size: 0.88rem; color: rgba(255, 247, 249, 0.92); max-width: 380px; margin: 0 auto 24px; }
+    .contact-msg { font-size: clamp(0.8rem, 3vw, 0.88rem); color: rgba(255, 247, 249, 0.92); max-width: 380px; margin: 0 auto 24px; }
 
     .btn-call-circle {
-      width: 66px;
-      height: 66px;
+      width: clamp(58px, 15vw, 66px);
+      height: clamp(58px, 15vw, 66px);
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
@@ -633,17 +729,32 @@
     }
 
     .btn-call-circle:hover { transform: translateY(-3px) scale(1.06); }
-    .call-icon { width: 32px; height: 32px; fill: #15803d; }
+    .call-icon { width: clamp(26px, 7vw, 32px); height: clamp(26px, 7vw, 32px); fill: #15803d; }
 
-    .closing-footer { padding: 26px 24px 76px; text-align: center; position: relative; z-index: 2; }
-    .closing-note { font-family: "EB Garamond", Georgia, serif; font-size: 1.28rem; font-style: italic; color: var(--wine); max-width: 440px; margin: 0 auto 18px; line-height: 1.55; }
-    .family-signoff { font-family: "EB Garamond", Georgia, serif; font-size: 1.6rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); font-weight: 700; }
+    .closing-footer { padding: 26px clamp(16px, 5vw, 24px) 76px; text-align: center; position: relative; z-index: 2; }
+    .closing-note {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: clamp(1.08rem, 4.2vw, 1.28rem);
+      font-style: italic;
+      color: var(--wine);
+      max-width: 440px;
+      margin: 0 auto 18px;
+      line-height: 1.55;
+    }
+    .family-signoff {
+      font-family: "EB Garamond", Georgia, serif;
+      font-size: clamp(1.25rem, 5vw, 1.6rem);
+      letter-spacing: clamp(0.12em, 0.5vw, 0.22em);
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+    }
 
     /* =========================================================================
        7. FLOATING MUSIC DISC
     ========================================================================== */
-    .floating-bar { position: fixed; bottom: 20px; right: 18px; z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
-    .music-disc-btn { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--gold-light); background: linear-gradient(145deg, #871628, var(--wine)); color: #fff7f9; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 22px rgba(67, 7, 16, 0.35); }
+    .floating-bar { position: fixed; bottom: 16px; right: 14px; z-index: 90; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+    .music-disc-btn { width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--gold-light); background: linear-gradient(145deg, #871628, var(--wine)); color: #fff7f9; display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 8px 22px rgba(67, 7, 16, 0.35); }
     .music-disc-btn.spinning svg { animation: spinDisc 3.2s linear infinite; }
     @keyframes spinDisc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
@@ -655,6 +766,22 @@
       85% { opacity: 0.45; }
       100% { transform: translateY(105vh) translateX(36px) rotate(300deg); opacity: 0; }
     }
+
+    /* =========================================================================
+       8. SMALL MOBILE REFINEMENTS (<= 380px)
+    ========================================================================== */
+    @media (max-width: 380px) {
+      .scroll-canvas {
+        border-left: none;
+        border-right: none;
+      }
+      .hero-arch-box {
+        border-radius: 120px 120px 18px 18px;
+      }
+      .varmala-arch {
+        width: 92%;
+      }
+    }
   </style>
 </head>
 <body class="gate-locked">
@@ -662,7 +789,7 @@
   <div id="outerBackdrop" class="outer-backdrop" aria-hidden="true"></div>
   <div id="petalsLayer" class="petals-layer" aria-hidden="true"></div>
 
-  <!-- LUXURY LIGHT PINK ROYAL GATE -->
+  <!-- LUXURY LIGHT PINK PALACE GATE -->
   <div id="gateOverlay" class="gate-overlay" role="dialog" aria-modal="true" aria-label="Wedding Invitation Gate">
     <div class="gate-door gate-left">
       <div class="door-panel">
@@ -711,7 +838,7 @@
     </div>
   </div>
 
-  <!-- AUTO-SCROLLING ROYAL INVITATION SCROLL -->
+  <!-- AUTO-SCROLLING INVITATION SCROLL -->
   <main id="scrollCanvas" class="scroll-canvas">
 
     <!-- 1. HERO ARCH -->
@@ -767,7 +894,7 @@
 
     <div class="gold-divider reveal"><span></span><i>❖</i><span></span></div>
 
-    <!-- 3. JANUARY 2027 ROYAL CALENDAR -->
+    <!-- 3. JANUARY 2027 CALENDAR -->
     <section class="section-block reveal">
       <h2 class="section-heading">Save The Date</h2>
       <div class="calendar-frame thick-glass">
@@ -986,7 +1113,7 @@
           return;
         }
 
-        scrollAccumulator += (cfg.autoScroll.speedPxPerSec || 42) * deltaSec;
+        scrollAccumulator += (cfg.autoScroll.speedPxPerSec || 55) * deltaSec;
         if (scrollAccumulator >= 1) {
           const move = Math.floor(scrollAccumulator);
           window.scrollBy(0, move);
